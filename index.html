@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KVNR Marine Engineering Practice Exam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-motto" aria-hidden="true">
+    <span>REVIEW WELL</span>
+    <span>PASS THE KVNR EXAM</span>
+    <span>FUTURE MARINE ENGINEER</span>
+    <span>STAY READY</span>
+  </div>
+
+  <main class="app">
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">KVNR Marine Engineering Practice</p>
+          <h1>Review Hard. Pass Strong.</h1>
+          <p class="lead">
+            Practice all 292 KVNR-style questions with close, technical, and confusing choices.
+            Read every pressure, temperature, system name, flow path, and safety detail carefully.
+          </p>
+          <div class="motivational-strip">
+            <span>⚙ Engine Room Mindset</span>
+            <span>⚓ Discipline</span>
+            <span>🚢 Confidence</span>
+            <span>🔥 KVNR Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Choose how many questions to answer</h2>
+        <p class="hint">
+          Type any number from 1 to 292. The site will randomly select that number of questions if shuffle is on.
+        </p>
+
+        <div class="custom-count">
+          <label for="customCount">Number of items</label>
+          <div class="custom-count-row">
+            <input id="customCount" type="number" min="1" max="292" value="50" />
+            <button id="startCustomBtn" class="primary-btn">Start Practice</button>
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="quick-btn" data-count="1">1</button>
+          <button class="quick-btn" data-count="25">25</button>
+          <button class="quick-btn" data-count="50">50</button>
+          <button class="quick-btn" data-count="100">100</button>
+          <button class="quick-btn" data-count="150">150</button>
+          <button class="quick-btn" data-count="292">All 292</button>
+        </div>
+
+        <div class="settings">
+          <label class="switch-line">
+            <input type="checkbox" id="shuffleQuestions" checked />
+            <span>Shuffle questions</span>
+          </label>
+          <label class="switch-line">
+            <input type="checkbox" id="shuffleChoices" />
+            <span>Shuffle choices too</span>
+          </label>
+          <label class="switch-line">
+            <input type="checkbox" id="showReviewAfter" checked />
+            <span>Allow answer review after scoring</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Marine Engineer Review Reminder:</strong>
+        Do not memorize only the letter. Understand the system. The exam choices are designed to look almost the same.
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="topbar">
+        <button id="quitBtn" class="ghost-btn">Exit</button>
+        <div class="progress-wrap">
+          <div class="progress-text">
+            <span id="progressText">Question 1 of 50</span>
+            <span id="answeredText">0 answered</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <article class="question-card">
+        <div class="question-meta">
+          <span id="sectionTag" class="tag">Section</span>
+          <span id="itemTag" class="item-tag">Item 1</span>
+        </div>
+        <h2 id="questionText">Question text</h2>
+        <div id="choices" class="choices"></div>
+      </article>
+
+      <div class="jump-panel">
+        <label for="jumpInput">Jump to question</label>
+        <input id="jumpInput" type="number" min="1" value="1" />
+        <button id="jumpBtn" class="secondary-btn">Go</button>
+      </div>
+
+      <div class="nav-row">
+        <button id="prevBtn" class="secondary-btn">Previous</button>
+        <button id="nextBtn" class="secondary-btn">Next</button>
+        <button id="submitBtn" class="primary-btn">Submit Exam</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <p class="eyebrow">Exam Finished</p>
+        <h1>Your Score</h1>
+        <div class="score-circle">
+          <span id="scorePercent">0%</span>
+          <small id="scoreRaw">0 / 0</small>
+        </div>
+        <p id="scoreMessage" class="lead"></p>
+
+        <div class="result-actions">
+          <button id="reviewBtn" class="primary-btn">Review Answers</button>
+          <button id="restartBtn" class="secondary-btn">Take Another Set</button>
+        </div>
+      </div>
+
+      <div id="reviewPanel" class="review-panel hidden">
+        <h2>Answer Review</h2>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
